@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini Clicker RPG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game" class="pixel">
+    <header>
+      <h1>Mini Clicker RPG</h1>
+      <div class="stats">
+        <span>Lvl <span id="stat-level">1</span></span>
+        <span>XP <span id="stat-xp">0</span>/<span id="stat-xpNext">10</span></span>
+        <span>HP <span id="stat-hp">10</span>/<span id="stat-hpMax">10</span></span>
+        <span>Gold <span id="stat-gold">0</span></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="left">
+        <div id="enemy-card" class="card">
+          <div class="row space">
+            <div>
+              <div class="title">Enemy</div>
+              <div id="enemy-name">Slime</div>
+            </div>
+            <div class="hp">HP <span id="enemy-hp">8</span>/<span id="enemy-hpMax">8</span></div>
+          </div>
+          <div id="enemy-art" class="art" title="Click to attack!">
+            <canvas id="enemy-canvas" width="150" height="150" aria-label="Enemy sprite"></canvas>
+          </div>
+          <div class="row gap">
+            <button id="btn-attack">Attack</button>
+            <button id="btn-heal">Heal</button>
+            <button id="btn-flee">Flee</button>
+          </div>
+        </div>
+
+        <div id="log" class="card log" aria-live="polite" aria-atomic="false"></div>
+      </section>
+
+      <section id="right">
+        <div class="card">
+          <div class="title">Upgrades</div>
+          <div class="shop">
+            <button id="buy-dmg" class="shop-item" data-cost="10">+1 Damage (10g)</button>
+            <button id="buy-heal" class="shop-item" data-cost="10">+1 Heal (10g)</button>
+            <button id="buy-hp" class="shop-item" data-cost="15">+5 Max HP (15g)</button>
+            <button id="buy-regen" class="shop-item" data-cost="20">+0.1 HP/s Regen (20g)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">Auto</div>
+          <div class="shop">
+            <button id="buy-auto" class="shop-item" data-cost="25">Auto-Clicker (25g)</button>
+            <button id="buy-luck" class="shop-item" data-cost="30">+5% Crit Chance (30g)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">Save</div>
+          <div class="row gap">
+            <button id="btn-save">Save</button>
+            <button id="btn-reset">Reset</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Tips: Click the enemy to attack. Buy upgrades with gold. Each kill gives XP, level up to grow stronger.</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
